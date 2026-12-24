@@ -5,75 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merry Christmas</title>
 <meta name="description" content="따뜻하고 행복한 크리스마스 보내세요.">
-<meta name="theme-color" content="#0d2b2a">
+<meta name="theme-color" content="#071a26">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <style>
   * { box-sizing: border-box; margin: 0; }
-  body {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    overflow-x: hidden;
-    color: #fbf3e1;
-    background: linear-gradient(#0a2024, #124340 60%, #2b6a5f);
-    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-  }
+  html, body { height: 100%; overflow: hidden; background: #071a26; }
+  body { color: #fff6e0; font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+  #scene { position: fixed; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: manipulation; }
   header {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    padding: clamp(28px, 6vh, 72px) 20px 12px;
+    position: relative; z-index: 2; pointer-events: none; text-align: center;
+    padding: clamp(18px, 4.5vh, 52px) 16px 0;
   }
   h1 {
-    font: italic 400 clamp(2.7rem, 9vw, 6.2rem)/1.05 Georgia, "Times New Roman", serif;
+    font: italic 400 clamp(2.7rem, min(9vw, 13vh), 6.6rem)/1.2 Georgia, "Times New Roman", serif;
     letter-spacing: -.02em;
+    color: #ffe3a0;
+    background: linear-gradient(100deg, #ffd06b 20%, #fffdf2 38%, #ff9a8a 52%, #ffe9b0 66%, #ffd06b 80%) 0 0 / 250% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 18px rgba(255, 190, 90, .5));
+    animation: arrive 1.4s cubic-bezier(.16, 1, .3, 1) both, shine 7s linear infinite;
   }
   header p {
-    margin-top: 16px;
-    font-size: clamp(1rem, 2.4vw, 1.2rem);
-    line-height: 1.7;
-    word-break: keep-all;
+    margin-top: 6px; font-size: clamp(1rem, 2.4vw, 1.2rem); line-height: 1.65; word-break: keep-all;
+    text-shadow: 0 1px 10px #071a26, 0 0 3px #071a26;
+    animation: arrive 1.4s .25s cubic-bezier(.16, 1, .3, 1) both;
   }
-  .tree {
-    position: relative;
-    z-index: 2;
-    margin-top: auto;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+  @keyframes arrive { from { opacity: 0; transform: translateY(-24px) scale(.94); } }
+  @keyframes shine { to { background-position: -250% 0; } }
+  nav {
+    position: fixed; z-index: 2; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom));
+    display: flex; justify-content: center; gap: 8px; padding: 0 10px;
   }
-  .tree:focus-visible { outline: 3px solid #ffd977; outline-offset: 4px; border-radius: 12px; }
-  .tree svg { display: block; height: clamp(300px, 56vh, 600px); max-width: 94vw; }
-  .hint { display: block; padding: 4px 0 24px; color: #17403d; font-size: 1rem; font-weight: 600; }
-  .ground {
-    position: absolute;
-    z-index: 1;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 170px;
+  button {
+    min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px;
+    font-family: inherit; font-size: .95rem; font-weight: 600; line-height: 1; white-space: nowrap;
+    color: #fff6e0; background: #a3262a; cursor: pointer; transition: background .2s, transform .15s;
   }
-  .bulb { fill: #55706a; transition: fill .4s, filter .4s; }
-  .star { fill: #a99a68; transition: fill .4s, filter .4s; }
-  .glow { opacity: 0; transition: opacity .8s; }
-  .on .bulb { fill: var(--c); filter: drop-shadow(0 0 5px var(--c)); animation: twinkle 2.6s var(--d) infinite; }
-  .on .star { fill: #ffd977; filter: drop-shadow(0 0 12px #ffd977); }
-  .on .glow { opacity: 1; }
-  @keyframes twinkle { 50% { opacity: .45; } }
-  #snow { position: fixed; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+  button:hover { background: #c23237; }
+  button:active { transform: scale(.95); }
+  button:focus-visible { outline: 3px solid #12525a; outline-offset: 3px; }
+  @media (max-width: 420px) { button { padding: 0 13px; font-size: .88rem; } }
   @media (prefers-reduced-motion: reduce) {
-    .on .bulb { animation: none; }
+    h1, header p { animation: none; }
+    #boom { display: none; }
   }
 </style>
 </head>
 <body>
+
+<canvas id="scene" aria-hidden="true"></canvas>
 
 <header>
   <h1>Merry Christmas</h1>
@@ -81,111 +62,514 @@
   <p>올 한 해도 고마웠습니다.<br>따뜻하고 행복한 크리스마스 보내세요.</p>
 </header>
 
-<button class="tree on" id="tree" type="button" aria-pressed="true" aria-label="트리 불빛">
-  <svg viewBox="0 0 400 480" aria-hidden="true">
-    <defs>
-      <radialGradient id="g">
-        <stop offset="0" stop-color="#ffd977" stop-opacity=".38"/>
-        <stop offset="1" stop-color="#ffd977" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <circle class="glow" cx="200" cy="230" r="200" fill="url(#g)"/>
-    <rect x="180" y="405" width="40" height="55" fill="#6b4029"/>
-    <path fill="#0f4a35" d="M200 210 Q250 330 345 400 Q200 440 55 400 Q150 330 200 210Z"/>
-    <path fill="#17603f" d="M200 130 Q240 230 315 295 Q200 330 85 295 Q160 230 200 130Z"/>
-    <path fill="#21784c" d="M200 50 Q230 135 280 185 Q200 212 120 185 Q170 135 200 50Z"/>
-    <g fill="none" stroke="#0a3325" stroke-width="2">
-      <path d="M150 150 Q205 185 258 160"/>
-      <path d="M118 262 Q200 310 292 272"/>
-      <path d="M95 368 Q205 420 318 378"/>
-    </g>
-    <g id="bulbs"></g>
-    <path class="star" d="M200 14 L209 39 L236 40 L215 56 L222 82 L200 67 L178 82 L185 56 L164 40 L191 39Z"/>
-    <!-- 선물 상자 -->
-    <rect x="88" y="420" width="62" height="44" fill="#c8372d"/>
-    <path d="M119 420v44M88 420h62" stroke="#fbf3e1" stroke-width="8"/>
-    <rect x="246" y="408" width="50" height="56" fill="#e9b949"/>
-    <path d="M271 408v56M246 434h50" stroke="#9c2620" stroke-width="7"/>
-  </svg>
-  <span class="hint" id="hint">트리를 눌러 불 끄기</span>
-</button>
-
-<svg class="ground" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true">
-  <path fill="#b9d5cf" d="M0 60 Q260 -10 600 50 T1200 30 V170 H0Z"/>
-  <path fill="#f3f7f3" d="M0 100 Q320 40 640 72 T1200 85 V170 H0Z"/>
-</svg>
-
-<canvas id="snow" aria-hidden="true"></canvas>
+<nav>
+  <button id="music" type="button">캐럴 켜기</button>
+  <button id="lights" type="button">조명 바꾸기</button>
+  <button id="boom" type="button">불꽃놀이</button>
+</nav>
 
 <script>
-  // 트리 전구: 줄 곡선(시작점, 제어점, 끝점)을 따라 배치
-  const colors = ['#ff6257', '#ffd977', '#7fd6ff', '#ffa8c5', '#b6f08a'];
-  const strands = [
-    [150, 150, 205, 185, 258, 160, 5],
-    [118, 262, 200, 310, 292, 272, 7],
-    [95, 368, 205, 420, 318, 378, 9]
-  ];
-  let bulbs = '', n = 0;
-  for (const [x0, y0, x1, y1, x2, y2, count] of strands) {
-    for (let i = 0; i < count; i++) {
-      const t = i / (count - 1), u = 1 - t;
-      const x = u * u * x0 + 2 * u * t * x1 + t * t * x2;
-      const y = u * u * y0 + 2 * u * t * y1 + t * t * y2;
-      bulbs += `<circle class="bulb" cx="${x}" cy="${y + 5}" r="6.5" style="--c:${colors[n % 5]};--d:${-(n * 0.37)}s"/>`;
-      n++;
-    }
-  }
-  document.getElementById('bulbs').innerHTML = bulbs;
+const $ = id => document.getElementById(id);
+const canvas = $('scene'), ctx = canvas.getContext('2d');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const TAU = Math.PI * 2;
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = list => list[Math.floor(Math.random() * list.length)];
 
-  const tree = document.getElementById('tree');
-  tree.addEventListener('click', () => {
-    const on = tree.classList.toggle('on');
-    tree.setAttribute('aria-pressed', on);
-    document.getElementById('hint').textContent = on ? '트리를 눌러 불 끄기' : '트리를 눌러 불 켜기';
+/* ---------- 빛 번짐 이미지 (색상별로 한 번만 생성) ---------- */
+const glowCache = {};
+function glow(color) {
+  if (glowCache[color]) return glowCache[color];
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, '#fff');
+  grad.addColorStop(.16, color);
+  grad.addColorStop(.42, color + '44');
+  grad.addColorStop(1, color + '00');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  return glowCache[color] = c;
+}
+function light(x, y, r, color, alpha) {
+  ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+  ctx.drawImage(glow(color), x - r, y - r, r * 2, r * 2);
+}
+
+/* ---------- 화면 크기에 맞춘 배경 ---------- */
+let W, H, dpr, baseY, treeH, treeX, back, front, moon, stars, flakes;
+
+function layer(paint) {
+  const c = document.createElement('canvas');
+  c.width = W * dpr; c.height = H * dpr;
+  const g = c.getContext('2d');
+  g.scale(dpr, dpr);
+  paint(g);
+  return c;
+}
+function hill(g, y, amp, phase, color) {
+  g.fillStyle = color;
+  g.beginPath();
+  g.moveTo(0, H);
+  for (let x = 0; x <= W + 10; x += 10) g.lineTo(x, hillY(x, y, amp, phase));
+  g.lineTo(W + 10, H);
+  g.fill();
+}
+const hillY = (x, y, amp, phase) => y + Math.sin(x / W * 4.4 + phase) * amp;
+
+function house(g, x, y, s) {
+  g.fillStyle = '#4a2b2c'; g.fillRect(x - 20 * s, y - 25 * s, 40 * s, 32 * s);
+  g.fillStyle = '#3a2022'; g.fillRect(x + 8 * s, y - 50 * s, 7 * s, 18 * s);
+  g.fillStyle = '#eef6f8';
+  g.beginPath(); g.moveTo(x - 27 * s, y - 23 * s); g.lineTo(x, y - 49 * s); g.lineTo(x + 27 * s, y - 23 * s); g.fill();
+  g.shadowColor = '#ffb648'; g.shadowBlur = 16 * dpr;
+  g.fillStyle = '#ffd27a';
+  g.fillRect(x - 13 * s, y - 17 * s, 9 * s, 10 * s);
+  g.fillRect(x + 4 * s, y - 17 * s, 9 * s, 10 * s);
+  g.shadowBlur = 0;
+}
+
+function resize() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  baseY = H - Math.max(92, H * .13);
+  const headBottom = document.querySelector('header').offsetHeight;
+  treeH = Math.max(120, Math.min((baseY - headBottom - 20) / 1.17, W * 1.05, 620));
+  treeX = W / 2;
+  const small = W < 640;
+  moon = { x: W * (small ? .82 : .85), y: small ? headBottom + 62 : H * .24, r: small ? 28 : Math.min(62, H * .08) };
+
+  back = layer(g => {
+    const sky = g.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#050f22'); sky.addColorStop(.55, '#0b3142'); sky.addColorStop(1, '#2a6a70');
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    g.shadowColor = '#fff0c0'; g.shadowBlur = 60 * dpr;
+    g.fillStyle = '#fdf0cc';
+    g.beginPath(); g.arc(moon.x, moon.y, moon.r, 0, TAU); g.fill();
+    g.shadowBlur = 0;
+    g.fillStyle = 'rgba(205, 180, 130, .3)';
+    for (const [a, b, r] of [[-.3, -.2, .22], [.35, .1, .16], [-.05, .45, .13], [.2, -.5, .1]]) {
+      g.beginPath(); g.arc(moon.x + a * moon.r, moon.y + b * moon.r, r * moon.r, 0, TAU); g.fill();
+    }
   });
+  front = layer(g => {
+    hill(g, baseY - 24, 20, 1, '#7fb0b8');
+    const spots = small ? [.1, .9] : [.08, .17, .27, .76, .93];
+    spots.forEach((p, i) => house(g, W * p, hillY(W * p, baseY - 24, 20, 1), (small ? .75 : 1) + (i % 2) * .22));
+    hill(g, baseY + 4, 9, 3.4, '#e4f1f3');
+  });
+  stars = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: rand(0, W), y: rand(0, H * .62), r: rand(1.5, 4.5), p: rand(0, TAU) }));
+  flakes = Array.from({ length: Math.min(260, Math.round(W * H / 4500)) }, () => {
+    const z = Math.random() ** 2;
+    return { x: rand(0, W), y: rand(0, H), z, r: .8 + z * 3.4, p: rand(0, TAU) };
+  });
+  if (reduced.matches) render(0, 4);
+}
 
-  // 눈
-  const canvas = document.getElementById('snow'), ctx = canvas.getContext('2d');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let W, H, flakes = [], last = 0, frame;
-
-  function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(160, Math.round(W * H / 7000));
-    flakes = Array.from({ length: count }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      r: 1 + Math.random() * 2.6, p: Math.random() * 6.28
-    }));
-    draw(0, 0);
-  }
-  function draw(dt, now) {
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(255,255,255,.85)';
-    for (const f of flakes) {
-      f.y += (14 + f.r * 16) * dt;
-      f.x += Math.sin(now / 1400 + f.p) * 12 * dt;
-      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, 6.29);
-      ctx.fill();
+/* ---------- 오로라 ---------- */
+const veils = ['#38f0a8', '#4fb8ff', '#c77bff'].map(color => {
+  const c = document.createElement('canvas');
+  c.width = 1; c.height = 128;
+  const g = c.getContext('2d'), v = g.createLinearGradient(0, 0, 0, 128);
+  v.addColorStop(0, color + '00'); v.addColorStop(.75, color + 'aa'); v.addColorStop(1, color + '00');
+  g.fillStyle = v; g.fillRect(0, 0, 1, 128);
+  return c;
+});
+function drawAurora(t) {
+  const step = 8;
+  veils.forEach((veil, i) => {
+    for (let x = 0; x < W; x += step) {
+      const u = x / Math.max(W, 700);
+      const y = H * (.1 + i * .07) + Math.sin(u * 5 + t * .25 + i * 2) * H * .07 + Math.sin(u * 13 - t * .4 + i) * H * .02;
+      ctx.globalAlpha = .17 + .15 * Math.sin(u * 9 + t * .5 + i * 1.7);
+      ctx.drawImage(veil, x, y, step, H * .34);
     }
+  });
+}
+
+/* ---------- 회전하는 3D 트리 ---------- */
+// h: 0 = 꼭대기, 1 = 바닥. 다섯 층으로 갈라진 원뿔 모양
+function coneR(h) {
+  const tier = (h * 5) % 1;
+  return (.03 + h * .33) * (.74 + .3 * tier);
+}
+const needles = Array.from({ length: 2300 }, () => {
+  const h = Math.sqrt(Math.random()) * .995;
+  return { h, a: rand(0, TAU), r: coneR(h) * Math.sqrt(rand(.35, 1)), c: pick(['#1fae63', '#128a55', '#3fd07c', '#0f7a5e']), s: rand(.009, .017) };
+});
+const bulbs = Array.from({ length: 130 }, (_, i) => {
+  const h = .05 + .94 * Math.sqrt(i / 129);
+  return { h, a: h * TAU * 5.5, r: coneR(h) * 1.04, i };
+});
+const ribbon = Array.from({ length: 280 }, (_, i) => {
+  const h = .04 + .95 * Math.sqrt(i / 279);
+  return { h, a: -h * TAU * 3.5 + 1, r: coneR(h) * 1.07, i };
+});
+const balls = Array.from({ length: 34 }, (_, i) => {
+  const h = .16 + .82 * Math.sqrt((i + .5) / 34);
+  return { h, a: i * 2.4, r: coneR(h) * 1.02, i };
+});
+const palettes = [
+  ['#ff4d4d', '#ffcf4a', '#4dc3ff', '#ff7ac8', '#8dff70'],
+  ['#ffc24a', '#ffe2a0', '#ff9d3c'],
+  ['#6fd0ff', '#d5f3ff', '#7f9bff'],
+  ['#ff4d4d', '#ffffff', '#ff4d4d', '#46e08a']
+];
+let palette = 0, burst = 0;
+
+function project(p, rot) {
+  const a = p.a + rot, z = Math.sin(a) * p.r, k = 1 + z * .35;
+  return { x: treeX + Math.cos(a) * p.r * treeH * k, y: baseY - 14 - (1 - p.h) * treeH + z * treeH * .2, z: z / p.r, k };
+}
+function drawTree(t) {
+  const rot = t * .45, colors = palettes[palette], top = baseY - 14 - treeH;
+
+  ctx.globalCompositeOperation = 'lighter';
+  light(treeX, baseY - treeH * .42, treeH * .85, colors[0], .16 + burst * .3);
+
+  // 몸통과 어두운 안쪽
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = '#5a3524';
+  ctx.fillRect(treeX - treeH * .035, baseY - 22, treeH * .07, 22 + treeH * .05);
+  ctx.fillStyle = '#06392e';
+  ctx.beginPath();
+  ctx.moveTo(treeX, top);
+  for (let i = 0; i <= 50; i++) ctx.lineTo(treeX + coneR(i / 50 * .999) * treeH * .9, top + i / 50 * treeH);
+  ctx.ellipse(treeX, baseY - 14, coneR(.999) * treeH * .9, treeH * .07, 0, 0, Math.PI);
+  for (let i = 50; i >= 0; i--) ctx.lineTo(treeX - coneR(i / 50 * .999) * treeH * .9, top + i / 50 * treeH);
+  ctx.fill();
+
+  ctx.globalCompositeOperation = 'lighter';
+  for (const n of needles) {
+    const p = project(n, rot);
+    if (p.z > -.35) light(p.x, p.y, n.s * treeH * p.k, n.c, .3 + p.z * .42);
   }
-  function loop(now) {
-    draw(Math.min((now - last) / 1000, .05), now);
-    last = now;
-    frame = requestAnimationFrame(loop);
+  for (const b of ribbon) {
+    const p = project(b, rot);
+    if (p.z > -.15) light(p.x, p.y, treeH * .011, '#ffd98a', (.35 + p.z * .4) * (.65 + .35 * Math.sin(b.i * .25 - t * 3)));
   }
-  function start() {
-    cancelAnimationFrame(frame);
-    if (!still.matches) frame = requestAnimationFrame(loop);
+  for (const b of bulbs) {
+    const p = project(b, rot);
+    if (p.z < -.2) continue;
+    const wave = .5 + .5 * Math.sin(b.i * .5 - t * 2.6);
+    light(p.x, p.y, treeH * (.022 + wave * .016 + burst * .02) * p.k, colors[b.i % colors.length], .55 + wave * .45);
   }
-  addEventListener('resize', resize);
-  still.addEventListener('change', start);
-  resize();
-  start();
+
+  ctx.globalCompositeOperation = 'source-over';
+  for (const b of balls) {
+    const p = project(b, rot);
+    if (p.z < 0) continue;
+    const r = treeH * .017 * p.k;
+    ctx.globalAlpha = Math.min(1, p.z * 4);
+    ctx.fillStyle = colors[(b.i * 2 + 1) % colors.length];
+    ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(0, 10, 30, .22)';
+    ctx.beginPath(); ctx.arc(p.x, p.y, r, .2, 2.4); ctx.fill();
+    ctx.fillStyle = 'rgba(255, 255, 255, .85)';
+    ctx.beginPath(); ctx.arc(p.x - r * .35, p.y - r * .35, r * .24, 0, TAU); ctx.fill();
+  }
+
+  // 꼭대기 별
+  ctx.globalCompositeOperation = 'lighter';
+  const pulse = 1 + Math.sin(t * 2) * .12 + burst * .6;
+  light(treeX, top, treeH * .17 * pulse, '#ffc84a', .85);
+  ctx.save();
+  ctx.translate(treeX, top);
+  ctx.rotate(t * .2);
+  ctx.globalAlpha = .4;
+  ctx.fillStyle = '#ffe9a8';
+  for (let i = 0; i < 8; i++) {
+    ctx.rotate(TAU / 8);
+    const len = treeH * (i % 2 ? .1 : .16) * pulse;
+    ctx.beginPath(); ctx.moveTo(-1.6, 0); ctx.lineTo(0, -len); ctx.lineTo(1.6, 0); ctx.fill();
+  }
+  ctx.restore();
+  ctx.save();
+  ctx.translate(treeX, top);
+  ctx.scale(Math.cos(Math.sin(t * .9) * .8), 1);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = '#ffdc6b';
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const r = treeH * (i % 2 ? .021 : .05), a = i * Math.PI / 5 - Math.PI / 2;
+    ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawGifts() {
+  const s = treeH / 460;
+  ctx.globalAlpha = 1;
+  for (const [x, w, h, box, tie] of [[-130, 58, 44, '#c8312f', '#ffe3a0'], [-62, 42, 34, '#2b7fb5', '#ffffff'], [36, 50, 52, '#e8ab36', '#a3262a'], [98, 46, 34, '#2f9a62', '#ffd6d6']]) {
+    const l = treeX + x * s, y = baseY + 26 * s, bw = w * s, bh = h * s, mid = l + bw / 2;
+    ctx.fillStyle = box; ctx.fillRect(l, y - bh, bw, bh);
+    ctx.fillStyle = 'rgba(0, 0, 0, .14)'; ctx.fillRect(l, y - bh * .74, bw, 3 * s);
+    ctx.fillStyle = tie; ctx.fillRect(mid - 4 * s, y - bh, 8 * s, bh);
+    ctx.strokeStyle = tie; ctx.lineWidth = 3.5 * s;
+    ctx.beginPath();
+    ctx.ellipse(mid - 8 * s, y - bh - 5 * s, 8 * s, 4.5 * s, .5, 0, TAU);
+    ctx.moveTo(mid + 16 * s, y - bh - 5 * s);
+    ctx.ellipse(mid + 8 * s, y - bh - 5 * s, 8 * s, 4.5 * s, -.5, 0, TAU);
+    ctx.stroke();
+  }
+}
+
+/* ---------- 산타 썰매 ---------- */
+function deer(x, y, t, lead) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.beginPath(); ctx.ellipse(0, 0, 13, 5.5, -.08, 0, TAU); ctx.fill();
+  ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(10, -2); ctx.lineTo(17, -13); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(20, -14, 6, 3, .3, 0, TAU); ctx.fill();
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(17, -16); ctx.lineTo(12, -27); ctx.moveTo(14.5, -21); ctx.lineTo(19, -27);
+  ctx.moveTo(18, -16); ctx.lineTo(20, -23);
+  ctx.moveTo(-12, -2); ctx.lineTo(-16, -6);
+  ctx.stroke();
+  ctx.lineWidth = 2.2;
+  const s = Math.sin(t * 9) * 7;
+  ctx.beginPath();
+  ctx.moveTo(9, 3); ctx.lineTo(13 + s, 10); ctx.lineTo(9 + s * 1.4, 16);
+  ctx.moveTo(7, 3); ctx.lineTo(10 - s, 10); ctx.lineTo(6 - s * 1.4, 16);
+  ctx.moveTo(-9, 3); ctx.lineTo(-10 - s, 10); ctx.lineTo(-14 - s * 1.4, 16);
+  ctx.moveTo(-7, 3); ctx.lineTo(-7 + s, 10); ctx.lineTo(-11 + s * 1.4, 16);
+  ctx.stroke();
+  if (lead) {
+    ctx.globalCompositeOperation = 'lighter';
+    light(26, -13, 11, '#ff3b30', 1);
+  }
+  ctx.restore();
+}
+const sleigh = { x: -400, wait: 0 };
+function drawSanta(dt, t) {
+  const s = W < 640 ? .55 : .95;
+  sleigh.wait -= dt;
+  if (sleigh.wait > 0) return;
+  sleigh.x += dt * Math.max(90, W * .11);
+  if (sleigh.x > W + 80) { sleigh.x = -260 * s; sleigh.wait = 7; return; }
+  // 달 앞을 지나가는 경로
+  const path = x => moon.y + 12 + Math.sin((x - moon.x) / W * 5) * H * .05;
+  const y = path(sleigh.x);
+  ctx.save();
+  ctx.translate(sleigh.x, y);
+  ctx.rotate(Math.atan2(path(sleigh.x + 20) - y, 20) * .6);
+  ctx.scale(s, s);
+  ctx.globalAlpha = 1;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#e8b64c'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(24, -6); ctx.lineTo(182, -3); ctx.stroke();
+  // 썰매
+  ctx.fillStyle = '#c42a2c';
+  ctx.beginPath(); ctx.moveTo(-32, -18); ctx.quadraticCurveTo(-26, 0, 6, -4); ctx.quadraticCurveTo(24, -8, 28, -18);
+  ctx.quadraticCurveTo(32, 12, 8, 12); ctx.lineTo(-20, 12); ctx.quadraticCurveTo(-36, 8, -32, -18); ctx.fill();
+  ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(-34, 19); ctx.lineTo(24, 19); ctx.quadraticCurveTo(38, 18, 35, 7);
+  ctx.moveTo(-16, 12); ctx.lineTo(-16, 19); ctx.moveTo(12, 12); ctx.lineTo(12, 19); ctx.stroke();
+  // 선물 자루와 산타
+  ctx.fillStyle = '#8a5a34'; ctx.beginPath(); ctx.arc(-18, -14, 13, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#e23a37'; ctx.beginPath(); ctx.ellipse(5, -12, 10, 13, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#ffd9bd'; ctx.beginPath(); ctx.arc(7, -28, 6, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(9, -23, 6, 5.5, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#e23a37'; ctx.beginPath(); ctx.moveTo(0, -31); ctx.lineTo(13, -32); ctx.quadraticCurveTo(4, -44, -8, -36); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.fillRect(-1, -33, 15, 3.5); ctx.beginPath(); ctx.arc(-8, -35, 3, 0, TAU); ctx.fill();
+  // 순록
+  ctx.fillStyle = ctx.strokeStyle = '#a9713f';
+  for (let i = 0; i < 4; i++) deer(66 + i * 38, Math.sin(t * 4 + i) * 2.5, t + i * .17, i === 3);
+  ctx.restore();
+  for (let i = 0; i < 2; i++) sparks.push({
+    x: sleigh.x - 30 * s, y: y + rand(-8, 18) * s, vx: rand(-40, 0), vy: rand(-8, 22),
+    life: 1, fade: rand(.45, .9), c: pick(['#ffd76b', '#ffffff', '#ffb0a0']), r: rand(3, 8) * s, g: 14
+  });
+}
+
+/* ---------- 불꽃놀이 ---------- */
+let rockets = [], sparks = [], nextShow = 1.2;
+const fireColors = ['#ff5a52', '#ffd257', '#58d0ff', '#ff82d2', '#8dff84', '#c79bff'];
+
+function launch(x, y) {
+  if (reduced.matches || rockets.length > 14) return;
+  rockets.push({ x: x + rand(-50, 50), y: baseY, sx: 0, tx: x, ty: y, t: 0, c: pick(fireColors) });
+  rockets[rockets.length - 1].sx = rockets[rockets.length - 1].x;
+}
+function explode(x, y, color) {
+  if (sparks.length > 1500) return;
+  const kind = pick(['round', 'round', 'ring', 'heart', 'star']), second = pick(fireColors);
+  const count = kind === 'round' ? 120 : 80, power = Math.min(W, H) * rand(.26, .38);
+  for (let i = 0; i < count; i++) {
+    const a = i / count * TAU;
+    let vx = Math.cos(a), vy = Math.sin(a);
+    if (kind === 'round') { const v = Math.sqrt(Math.random()); vx *= v; vy *= v; }
+    if (kind === 'heart') {
+      vx = Math.sin(a) ** 3;
+      vy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 16;
+    }
+    if (kind === 'star') { const v = .55 + .45 * Math.abs(((i / count * 5) % 1) * 2 - 1); vx = Math.sin(a) * v; vy = -Math.cos(a) * v; }
+    sparks.push({ x, y, vx: vx * power, vy: vy * power, life: 1, fade: rand(.42, .7), c: i % 3 ? color : second, r: rand(4, 7), g: 42, drag: 1.7 });
+  }
+  sparks.push({ x, y, vx: 0, vy: 0, life: .5, fade: 1, c: color, r: power * .5, g: 0 });
+}
+function drawFire(dt) {
+  ctx.globalCompositeOperation = 'lighter';
+  rockets = rockets.filter(r => {
+    r.t += dt / .95;
+    const e = 1 - (1 - Math.min(1, r.t)) ** 2;
+    const x = r.sx + (r.tx - r.sx) * e, y = baseY + (r.ty - baseY) * e;
+    light(x, y, 9, r.c, 1);
+    sparks.push({ x, y, vx: rand(-9, 9), vy: rand(10, 40), life: .6, fade: 1.3, c: '#ffc870', r: 3.5, g: 20 });
+    if (r.t < 1) return true;
+    explode(r.tx, r.ty, r.c);
+    return false;
+  });
+  sparks = sparks.filter(p => {
+    p.life -= p.fade * dt;
+    if (p.life <= 0) return false;
+    const k = p.drag ? Math.exp(-p.drag * dt) : 1;
+    p.vx *= k; p.vy = p.vy * k + p.g * dt;
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    if (p.drag) {
+      ctx.globalAlpha = p.life * .55;
+      ctx.strokeStyle = p.c; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * .07, p.y - p.vy * .07); ctx.stroke();
+    }
+    light(p.x, p.y, p.r, p.c, p.life);
+    return true;
+  });
+}
+
+/* ---------- 눈: 마우스 방향으로 바람이 분다 ---------- */
+let wind = 0, windTo = 0;
+function drawSnow(dt, t) {
+  wind += (windTo - wind) * Math.min(1, dt * 1.5);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#fff';
+  for (const f of flakes) {
+    f.y += (22 + f.z * 85) * dt;
+    f.x += (Math.sin(t * .8 + f.p) * 14 + wind * (25 + f.z * 100)) * dt;
+    if (f.y > H + 6) { f.y = -6; f.x = rand(0, W); }
+    if (f.x > W + 6) f.x = -6; else if (f.x < -6) f.x = W + 6;
+    ctx.globalAlpha = .5 + f.z * .4;
+    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, TAU); ctx.fill();
+  }
+}
+
+/* ---------- 매 프레임 그리기 ---------- */
+function render(dt, t) {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 1;
+  ctx.drawImage(back, 0, 0, W, H);
+  ctx.globalCompositeOperation = 'lighter';
+  drawAurora(t);
+  for (const s of stars) light(s.x, s.y, s.r, '#cfe6ff', .5 + .45 * Math.sin(t * 1.3 + s.p));
+  drawFire(dt);
+  ctx.globalCompositeOperation = 'source-over';
+  if (!reduced.matches) drawSanta(dt, t);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 1;
+  ctx.drawImage(front, 0, 0, W, H);
+  burst = Math.max(0, burst - dt * 1.2);
+  drawTree(t);
+  ctx.globalCompositeOperation = 'source-over';
+  drawGifts();
+  drawSnow(dt, t);
+  ctx.globalAlpha = 1;
+}
+let last = 0, time = 0, frame;
+function loop(now) {
+  const dt = Math.min((now - last) / 1000, .05);
+  last = now; time += dt;
+  nextShow -= dt;
+  if (nextShow <= 0) {
+    // 글자를 피해 양옆에서 자동으로 발사
+    launch(W * (Math.random() < .5 ? rand(.08, .3) : rand(.7, .92)), H * rand(.3, .5));
+    nextShow = rand(1.6, 3.2);
+  }
+  render(dt, time);
+  frame = requestAnimationFrame(loop);
+}
+function start() {
+  cancelAnimationFrame(frame);
+  if (reduced.matches) { rockets = []; sparks = []; render(0, 4); }
+  else frame = requestAnimationFrame(loop);
+}
+
+/* ---------- 조작 ---------- */
+function nextPalette() {
+  palette = (palette + 1) % palettes.length;
+  burst = reduced.matches ? 0 : 1;
+  if (reduced.matches) render(0, 4);
+}
+canvas.addEventListener('click', e => {
+  const onTree = e.clientY > baseY - treeH - 20 && e.clientY < baseY + 20 &&
+    Math.abs(e.clientX - treeX) < treeH * .38 * Math.max(.2, (e.clientY - baseY + treeH) / treeH);
+  if (onTree) nextPalette();
+  else launch(e.clientX, Math.min(e.clientY, baseY - 80));
+});
+addEventListener('pointermove', e => { windTo = (e.clientX / W - .5) * 2; });
+$('lights').addEventListener('click', nextPalette);
+$('boom').addEventListener('click', () => {
+  for (let i = 0; i < 9; i++) setTimeout(() => launch(W * rand(.08, .92), H * rand(.16, .5)), i * 230);
+});
+
+/* ---------- 캐럴: 징글벨 (퍼블릭 도메인 곡, 브라우저가 직접 연주) ---------- */
+const N = { G3: 196, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392 };
+const tune = ('E4 1 E4 1 E4 2 E4 1 E4 1 E4 2 E4 1 G4 1 C4 1.5 D4 .5 E4 4 ' +
+  'F4 1 F4 1 F4 1.5 F4 .5 F4 1 E4 1 E4 1 E4 .5 E4 .5 E4 1 D4 1 D4 1 E4 1 D4 2 G4 2 ' +
+  'E4 1 E4 1 E4 2 E4 1 E4 1 E4 2 E4 1 G4 1 C4 1.5 D4 .5 E4 4 ' +
+  'F4 1 F4 1 F4 1.5 F4 .5 F4 1 E4 1 E4 1 E4 .5 E4 .5 G4 1 G4 1 F4 1 D4 1 C4 4').split(' ');
+const bass = 'C4 C4 C4 C4 F4 C4 D4 G3 C4 C4 C4 C4 F4 C4 G3 C4'.split(' ');
+let audio, master, timer, playing = false;
+
+function bell(freq, at, len, vol) {
+  for (const [mult, v] of [[1, 1], [2, .35], [4.02, .12]]) {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = freq * mult;
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(vol * v, at + .008);
+    g.gain.exponentialRampToValueAtTime(.0001, at + len / mult ** .4);
+    o.connect(g).connect(master);
+    o.start(at); o.stop(at + len + .05);
+  }
+}
+function playTune() {
+  const beat = .31, t0 = audio.currentTime + .08;
+  let at = 0;
+  for (let i = 0; i < tune.length; i += 2) {
+    bell(N[tune[i]] * 2, t0 + at * beat, 1.1, .2);
+    at += +tune[i + 1];
+  }
+  bass.forEach((n, i) => {
+    bell(N[n] / 2, t0 + i * 4 * beat, 1.2, .16);
+    bell(N[n], t0 + (i * 4 + 2) * beat, .8, .07);
+  });
+  timer = setTimeout(playTune, (at + 1) * beat * 1000);
+}
+$('music').addEventListener('click', () => {
+  playing = !playing;
+  $('music').textContent = playing ? '캐럴 끄기' : '캐럴 켜기';
+  if (playing) {
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+    master = audio.createGain();
+    master.gain.value = .6;
+    master.connect(audio.destination);
+    playTune();
+  } else {
+    clearTimeout(timer);
+    audio.close();
+  }
+});
+
+addEventListener('resize', resize);
+reduced.addEventListener('change', start);
+resize();
+start();
 </script>
 </body>
 </html>
