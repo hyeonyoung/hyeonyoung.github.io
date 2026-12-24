@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas</title>
+<meta name="description" content="따뜻하고 행복한 크리스마스 보내세요.">
+<meta name="theme-color" content="#0d2b2a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+    color: #fbf3e1;
+    background: linear-gradient(#0a2024, #124340 60%, #2b6a5f);
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  }
+  header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: clamp(28px, 6vh, 72px) 20px 12px;
+  }
+  h1 {
+    font: italic 400 clamp(2.7rem, 9vw, 6.2rem)/1.05 Georgia, "Times New Roman", serif;
+    letter-spacing: -.02em;
+  }
+  header p {
+    margin-top: 16px;
+    font-size: clamp(1rem, 2.4vw, 1.2rem);
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+  .tree {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tree:focus-visible { outline: 3px solid #ffd977; outline-offset: 4px; border-radius: 12px; }
+  .tree svg { display: block; height: clamp(300px, 56vh, 600px); max-width: 94vw; }
+  .hint { display: block; padding: 4px 0 24px; color: #17403d; font-size: 1rem; font-weight: 600; }
+  .ground {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 170px;
+  }
+  .bulb { fill: #55706a; transition: fill .4s, filter .4s; }
+  .star { fill: #a99a68; transition: fill .4s, filter .4s; }
+  .glow { opacity: 0; transition: opacity .8s; }
+  .on .bulb { fill: var(--c); filter: drop-shadow(0 0 5px var(--c)); animation: twinkle 2.6s var(--d) infinite; }
+  .on .star { fill: #ffd977; filter: drop-shadow(0 0 12px #ffd977); }
+  .on .glow { opacity: 1; }
+  @keyframes twinkle { 50% { opacity: .45; } }
+  #snow { position: fixed; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .on .bulb { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Merry Christmas</h1>
+  <!-- 아래 문구를 원하는 인사말로 바꾸세요 -->
+  <p>올 한 해도 고마웠습니다.<br>따뜻하고 행복한 크리스마스 보내세요.</p>
+</header>
+
+<button class="tree on" id="tree" type="button" aria-pressed="true" aria-label="트리 불빛">
+  <svg viewBox="0 0 400 480" aria-hidden="true">
+    <defs>
+      <radialGradient id="g">
+        <stop offset="0" stop-color="#ffd977" stop-opacity=".38"/>
+        <stop offset="1" stop-color="#ffd977" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle class="glow" cx="200" cy="230" r="200" fill="url(#g)"/>
+    <rect x="180" y="405" width="40" height="55" fill="#6b4029"/>
+    <path fill="#0f4a35" d="M200 210 Q250 330 345 400 Q200 440 55 400 Q150 330 200 210Z"/>
+    <path fill="#17603f" d="M200 130 Q240 230 315 295 Q200 330 85 295 Q160 230 200 130Z"/>
+    <path fill="#21784c" d="M200 50 Q230 135 280 185 Q200 212 120 185 Q170 135 200 50Z"/>
+    <g fill="none" stroke="#0a3325" stroke-width="2">
+      <path d="M150 150 Q205 185 258 160"/>
+      <path d="M118 262 Q200 310 292 272"/>
+      <path d="M95 368 Q205 420 318 378"/>
+    </g>
+    <g id="bulbs"></g>
+    <path class="star" d="M200 14 L209 39 L236 40 L215 56 L222 82 L200 67 L178 82 L185 56 L164 40 L191 39Z"/>
+    <!-- 선물 상자 -->
+    <rect x="88" y="420" width="62" height="44" fill="#c8372d"/>
+    <path d="M119 420v44M88 420h62" stroke="#fbf3e1" stroke-width="8"/>
+    <rect x="246" y="408" width="50" height="56" fill="#e9b949"/>
+    <path d="M271 408v56M246 434h50" stroke="#9c2620" stroke-width="7"/>
+  </svg>
+  <span class="hint" id="hint">트리를 눌러 불 끄기</span>
+</button>
+
+<svg class="ground" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#b9d5cf" d="M0 60 Q260 -10 600 50 T1200 30 V170 H0Z"/>
+  <path fill="#f3f7f3" d="M0 100 Q320 40 640 72 T1200 85 V170 H0Z"/>
+</svg>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<script>
+  // 트리 전구: 줄 곡선(시작점, 제어점, 끝점)을 따라 배치
+  const colors = ['#ff6257', '#ffd977', '#7fd6ff', '#ffa8c5', '#b6f08a'];
+  const strands = [
+    [150, 150, 205, 185, 258, 160, 5],
+    [118, 262, 200, 310, 292, 272, 7],
+    [95, 368, 205, 420, 318, 378, 9]
+  ];
+  let bulbs = '', n = 0;
+  for (const [x0, y0, x1, y1, x2, y2, count] of strands) {
+    for (let i = 0; i < count; i++) {
+      const t = i / (count - 1), u = 1 - t;
+      const x = u * u * x0 + 2 * u * t * x1 + t * t * x2;
+      const y = u * u * y0 + 2 * u * t * y1 + t * t * y2;
+      bulbs += `<circle class="bulb" cx="${x}" cy="${y + 5}" r="6.5" style="--c:${colors[n % 5]};--d:${-(n * 0.37)}s"/>`;
+      n++;
+    }
+  }
+  document.getElementById('bulbs').innerHTML = bulbs;
+
+  const tree = document.getElementById('tree');
+  tree.addEventListener('click', () => {
+    const on = tree.classList.toggle('on');
+    tree.setAttribute('aria-pressed', on);
+    document.getElementById('hint').textContent = on ? '트리를 눌러 불 끄기' : '트리를 눌러 불 켜기';
+  });
+
+  // 눈
+  const canvas = document.getElementById('snow'), ctx = canvas.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let W, H, flakes = [], last = 0, frame;
+
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(160, Math.round(W * H / 7000));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: 1 + Math.random() * 2.6, p: Math.random() * 6.28
+    }));
+    draw(0, 0);
+  }
+  function draw(dt, now) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    for (const f of flakes) {
+      f.y += (14 + f.r * 16) * dt;
+      f.x += Math.sin(now / 1400 + f.p) * 12 * dt;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.29);
+      ctx.fill();
+    }
+  }
+  function loop(now) {
+    draw(Math.min((now - last) / 1000, .05), now);
+    last = now;
+    frame = requestAnimationFrame(loop);
+  }
+  function start() {
+    cancelAnimationFrame(frame);
+    if (!still.matches) frame = requestAnimationFrame(loop);
+  }
+  addEventListener('resize', resize);
+  still.addEventListener('change', start);
+  resize();
+  start();
+</script>
+</body>
+</html>
